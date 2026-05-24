@@ -72,3 +72,12 @@ vim.keymap.set('n', '<Leader>gd', vim.lsp.buf.definition)
 vim.keymap.set('n', '<leader>f', vim.lsp.buf.format)
 vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename)
 vim.keymap.set('n', '<leader>b', ':NvimTreeToggle<CR>', { noremap = true, silent = true })
+
+ -- Auto commands
+  78 │ vim.api.nvim_create_autocmd("TextYankPost", {
+  79 │     desc = "Highlight the text that was yanked",
+  80 │     group = vim.api.nvim_create_augroup("highlight-yanked-text-group", { clear = true }),
+  81 │     callback = function()
+  82 │         vim.highlight.on_yank()
+  83 │     end,
+  84 │ })
